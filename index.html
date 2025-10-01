@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>designX - Established 2082/06/28</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="design.jpg" alt="designX Logo" class="logo-img" style="height: 100px; margin-right: 10px;">
+                <h2>designX</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#products" class="nav-link">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-cart">
+                <a href="cart.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">designX</h1>
+                <p class="hero-subtitle">Traditional Elegance Meets Modern Style</p>
+                <p class="hero-description">
+                    Established on 2082/06/28, we bring you authentic Nepali clothing with contemporary designs. 
+                    Experience the rich heritage of Nepal through our carefully crafted garments.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">Explore Collection</a>
+                    <a href="#about" class="btn btn-secondary">Learn More</a>
+                    <button class="btn btn-secondary" onclick="addTestItem()" style="margin-left: 10px;">Test Cart</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-placeholder" data-images="assets/Gemini_Generated_Image_9go7qg9go7qg9go7.png,assets/Gemini_Generated_Image_bolehvbolehvbole.png,assets/Gemini_Generated_Image_eu5bodeu5bodeu5b.png,assets/Gemini_Generated_Image_hifbrahifbrahifb.png,assets/Gemini_Generated_Image_k3vtoik3vtoik3vt.png" style="background-size: cover; background-position: center; border-radius: 12px; min-height: 320px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Us</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Established on 2092/06/28, designX is owned by Divyam Kafle. We are a clothing brand dedicated to providing quality t-shirts with unique designs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Discover our range of favorite cloth</h2>
+            </div>
+            <div class="products-grid">
+                <div class="product-card" data-product="1">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_9go7qg9go7qg9go7.png" alt="GYM Tshirt" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>GYM Tshirt</h3>
+                        <p>Comfortable and stylish gym wear</p>
+                        <span class="price">Rs. 800</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="2">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_bolehvbolehvbole.png" alt="Inspiration Tshirt" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Inspiration Tshirt</h3>
+                        <p>Motivational and inspiring designs</p>
+                        <span class="price">Rs. 850</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="3">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_eu5bodeu5bodeu5b.png" alt="Modern Tshirt" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Modern Tshirt</h3>
+                        <p>Contemporary and trendy designs</p>
+                        <span class="price">Rs. 849</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="4">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_hifbrahifbrahifb.png" alt="Naruto Tshirt" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Naruto Tshirt</h3>
+                        <p>Anime-inspired designs for Naruto fans</p>
+                        <span class="price">Rs. 810</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="5">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_k3vtoik3vtoik3vt.png" alt="Samurai" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Samurai</h3>
+                        <p>Traditional Japanese warrior-inspired designs</p>
+                        <span class="price">Rs. 750</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="8">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_frfse6frfse6frfs.png" alt="black cloth naruto" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>black cloth naruto</h3>
+                        <p>Stylish graphic tee</p>
+                        <span class="price">Rs. 789</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="9">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_iq75qfiq75qfiq75.png" alt="Street Hero Tshirt" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Street Hero Tshirt</h3>
+                        <p>Modern print comfort tee</p>
+                        <span class="price">Rs. 809</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="10">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_j36fcdj36fcdj36f.png" alt="Gentleman" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Gentleman</h3>
+                        <p>Premium cotton unique graphic</p>
+                        <span class="price">Rs. 819</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="11">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_j9br0yj9br0yj9br.png" alt="Inspiration Tshirt Black" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Inspiration Tshirt Black</h3>
+                        <p>Clean graphic everyday tee</p>
+                        <span class="price">Rs. 799</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="12">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_l1s8v7l1s8v7l1s8.png" alt="Graphic Tee L1S8V7" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Graphic Tee L1S8V7</h3>
+                        <p>Minimal graphic soft tee</p>
+                        <span class="price">Rs. 789</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="13">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_l36j8fl36j8fl36j.png" alt="Gym Tshirt Black" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Gym Tshirt Black</h3>
+                        <p>Trendy graphic look</p>
+                        <span class="price">Rs. 809</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="14">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_pzrislpzrislpzri.png" alt="Samurai White" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Samurai White</h3>
+                        <p>Limited special drop</p>
+                        <span class="price">Rs. 799</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>We'd love to hear from you</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Kathmandu, Nepal</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>designxcreativity@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61581469476616" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com/desi.gnx7" class="social-link"><i class="fab fa-instagram"></i></a>
+                        
+                        
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="contactName" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="contactEmail" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="contactSubject" name="subject" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="contactMessage" name="message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="sendMessageBtn">Send Message</button>
+                        <div id="contactMessageStatus" class="contact-message-status"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>designX</h3>
+                    <p>Established 2082/06/28</p>
+                    <p>Bringing traditional Nepali clothing to the modern world.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Men's Wear</a></li>
+                        
+                        
+                        
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://facebook.com/designX" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com/desi.gnx7" class="social-link"><i class="fab fa-instagram"></i></a>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 designX. All rights reserved. Established 2082/06/28</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

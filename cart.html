@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - designX</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cart.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+                    <img src="design.jpg" alt="designX Logo" class="logo-img" style="height: 100px; margin-right: 10px;">
+                    <h2>designX</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#products" class="nav-link">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-cart">
+                <a href="cart.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Header -->
+    <section class="cart-header">
+        <div class="container">
+            <h1>Shopping Cart</h1>
+            <p>Review your items before checkout</p>
+            <button onclick="debugCart()" style="background: #ff6b6b; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px;">Debug Cart</button>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="cart-content">
+        <div class="container">
+            <div class="cart-layout">
+                <!-- Cart Items -->
+                <div class="cart-items">
+                    <div class="cart-empty" id="cartEmpty">
+                        <div class="empty-cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h2>Your cart is empty</h2>
+                        <p>Looks like you haven't added any items to your cart yet.</p>
+                        <a href="index.html#products" class="btn btn-primary">Continue Shopping</a>
+                    </div>
+                    
+                    <div class="cart-items-list" id="cartItemsList" style="display: none;">
+                        <!-- Cart items will be dynamically loaded here -->
+                    </div>
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary" id="cartSummary" style="display: none;">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+                        
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="subtotal">Rs. 0</span>
+                        </div>
+                        
+                
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="total">Rs. 0</span>
+                        </div>
+                        
+                        <button class="btn btn-primary btn-large" id="checkoutBtn">
+                            <i class="fas fa-lock"></i>
+                            Proceed to Checkout
+                        </button>
+                        
+                        <div class="payment-methods">
+                            <p>We accept:</p>
+                            <div class="payment-icons">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                                <i class="fab fa-cc-paypal"></i>
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommended Products -->
+    <section class="recommended-products" id="recommendedProducts" style="display: none;">
+        <div class="container">
+            <h2>You might also like</h2>
+            <div class="products-grid">
+                <div class="product-card" data-product="2">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_bolehvbolehvbole.png" alt="Inspiration Tshirt" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Inspiration Tshirt</h3>
+                        <p>Motivational and inspiring designs</p>
+                        <span class="price">Rs. 850</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="3">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_eu5bodeu5bodeu5b.png" alt="Modern Tshirt" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Modern Tshirt</h3>
+                        <p>Contemporary and trendy designs</p>
+                        <span class="price">Rs. 849</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="4">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_hifbrahifbrahifb.png" alt="Naruto Tshirt" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Naruto Tshirt</h3>
+                        <p>Anime-inspired designs for Naruto fans</p>
+                        <span class="price">Rs. 810</span>
+                    </div>
+                </div>
+                <div class="product-card" data-product="5">
+                    <div class="product-image">
+                        <img src="assets/Gemini_Generated_Image_k3vtoik3vtoik3vt.png" alt="Samurai" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>Samurai</h3>
+                        <p>Traditional Japanese warrior-inspired designs</p>
+                        <span class="price">Rs. 750</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>designX</h3>
+                    <p>Established 2082/06/28</p>
+                    <p>Bringing traditional Nepali clothing to the modern world.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#products">Products</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Men's Wear</a></li>
+                        
+                        
+                        
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61581469476616" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com/desi.gnx7" class="social-link"><i class="fab fa-instagram"></i></a>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 designX. All rights reserved. Established 2082/06/28</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>

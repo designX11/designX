@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - designX</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="checkout.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- EmailJS for order notifications -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+                    <img src="design.jpg" alt="designX Logo" class="logo-img" style="height: 100px; margin-right: 10px;">
+                    <h2>designX</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#products" class="nav-link">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-cart">
+                <a href="cart.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Header -->
+    <section class="checkout-header">
+        <div class="container">
+            <h1>Checkout</h1>
+            <div class="checkout-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Information</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Payment</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Confirmation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Content -->
+    <section class="checkout-content">
+        <div class="container">
+            <div class="checkout-layout">
+                <!-- Checkout Form -->
+                <div class="checkout-form">
+                    <!-- Step 1: Customer Information -->
+                    <div class="checkout-step active" id="step1">
+                        <h2>Customer Information</h2>
+                        <form id="customerForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="address">Street Address *</label>
+                                <input type="text" id="address" name="address" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" name="city" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="province">Province *</label>
+                                <select id="province" name="province" required>
+                                    <option value="">Select Province</option>
+                                    <option value="bagmati">Bagmati Province</option>
+                                    <option value="gandaki">Gandaki Province</option>
+                                    <option value="karnali">Karnali Province</option>
+                                    <option value="lumbini">Lumbini Province</option>
+                                    <option value="madhesh">Madhesh Province</option>
+                                    <option value="sudurpashchim">Sudurpashchim Province</option>
+                                    <option value="koshi">Koshi Province</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="notes">Order Notes (Optional)</label>
+                                <textarea id="notes" name="notes" rows="3" placeholder="Any special instructions for your order..."></textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="goBack()">Back to Cart</button>
+                                <button type="submit" class="btn btn-primary">Continue to Payment</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Step 2: Payment -->
+                    <div class="checkout-step" id="step2">
+                        <h2>Payment Information</h2>
+                        <form id="paymentForm">
+                            <div class="payment-methods">
+                                <h3>Payment Method</h3>
+                                <div class="payment-options">
+                                    <div class="payment-option">
+                                        <input type="radio" id="cod" name="paymentMethod" value="cod" checked>
+                                        <label for="cod">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                            <span>Cash on Delivery</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cash on Delivery -->
+                            <div class="payment-form" id="codForm">
+                                <div class="payment-info">
+                                    <p>Pay when your order is delivered to your doorstep.</p>
+                                    <div class="cod-details">
+                                        <p><strong>Total Amount:</strong> <span id="codAmount">Rs. 0</span></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="goToStep(1)">Back</button>
+                                <button type="submit" class="btn btn-primary" id="placeOrderBtn">
+                                    <i class="fas fa-lock"></i>
+                                    Place Order
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Step 3: Confirmation -->
+                    <div class="checkout-step" id="step3">
+                        <div class="order-confirmation">
+                            <div class="success-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h2>Order Confirmed!</h2>
+                            <p>Thank you for your order. We'll send you a confirmation email shortly.</p>
+                            
+                            <div class="order-details">
+                                <h3>Order Details</h3>
+                                <div class="order-info">
+                                    <p><strong>Order Number:</strong> <span id="orderNumber">#NF2024001</span></p>
+                                    <p><strong>Order Date:</strong> <span id="orderDate"></span></p>
+                                    <p><strong>Total Amount:</strong> <span id="orderTotal">Rs. 0</span></p>
+                                    <p><strong>Payment Method:</strong> <span id="orderPayment">Cash on Delivery</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="order-actions">
+                                <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+                                <button class="btn btn-secondary" onclick="printOrder()">Print Order</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coupon Section -->
+                <div class="coupon-section">
+                    <div class="coupon-card">
+                        <h3>Apply Coupon</h3>
+                        <div class="coupon-input">
+                            <input type="text" id="couponCode" placeholder="Enter coupon code">
+                            <button class="btn btn-primary" onclick="applyCoupon()">Apply</button>
+                        </div>
+                        <div class="coupon-message" id="couponMessage"></div>
+                        <div class="available-coupons">
+                            <h4>Available Coupons:</h4>
+                            <div class="coupon-list">
+                                <div class="coupon-item">
+                                    <span class="coupon-code">WELCOME10</span>
+                                    <span class="coupon-desc">10% off on first order</span>
+                                </div>
+                                <div class="coupon-item">
+                                    <span class="coupon-code">SAVE50</span>
+                                    <span class="coupon-desc">Rs. 50 off on orders above Rs. 1000</span>
+                                </div>
+                                <div class="coupon-item">
+                                    <span class="coupon-code">FREESHIP</span>
+                                    <span class="coupon-desc">Free shipping (already applied)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+                        
+                        <div class="order-items" id="orderItems">
+                            <!-- Order items will be loaded here -->
+                        </div>
+                        
+                        <div class="summary-breakdown">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="summarySubtotal">Rs. 0</span>
+                            </div>
+                            
+                            <div class="summary-row">
+                                <span>Shipping</span>
+                                <span id="summaryShipping">Free</span>
+                            </div>
+                            
+                            <div class="summary-row">
+                                <span>Tax</span>
+                                <span id="summaryTax">Free</span>
+                            </div>
+                            
+                            <div class="summary-row" id="discountRow" style="display: none;">
+                                <span>Discount</span>
+                                <span id="summaryDiscount">-Rs. 0</span>
+                            </div>
+                            
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="summaryTotal">Rs. 0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="security-info">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Your payment information is secure and encrypted</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>designX</h3>
+                    <p>Established 2082/06/28</p>
+                    <p>Bringing traditional Nepali clothing to the modern world.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#products">Products</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Men's Wear</a></li>
+                        
+                        
+                        
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61581469476616" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com/desi.gnx7" class="social-link"><i class="fab fa-instagram"></i></a>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 designX. All rights reserved. Established 2082/06/28</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="checkout.js"></script>
+</body>
+</html>
